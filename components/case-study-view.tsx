@@ -254,7 +254,7 @@ export function CaseStudyView({ study, next }: { study: CaseStudy; next: CaseStu
               {/* 09. Métricas e Resultados */}
               <section id="metricas" className="scroll-mt-6">
                 <SectionHeading index={8} label="Métricas e Resultados" />
-                <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {d.metricas.map((m) => (
                     <MetricStat key={m.label} metric={m} />
                   ))}
@@ -270,11 +270,11 @@ export function CaseStudyView({ study, next }: { study: CaseStudy; next: CaseStu
                 <LearningsBlock proximoPasso={d.aprendizados.proximoPasso} principal={d.aprendizados.principal} />
               </section>
 
-              {/* Voltar ao topo */}
+              {/* Voltar ao topo — só no mobile */}
               <button
                 type="button"
                 onClick={handleScrollTop}
-                className="flex items-center justify-center gap-2 self-center rounded-sm border border-border px-6 py-3 font-display text-xs font-bold uppercase tracking-[0.25em] text-muted-foreground transition-colors hover:text-foreground"
+                className="flex items-center justify-center gap-2 self-center rounded-sm border border-border px-6 py-3 font-display text-xs font-bold uppercase tracking-[0.25em] text-muted-foreground transition-colors hover:text-foreground md:hidden"
               >
                 <ArrowUp className="h-4 w-4" aria-hidden="true" />
                 Voltar ao topo
