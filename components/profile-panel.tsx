@@ -34,7 +34,7 @@ export function ProfilePanel({ variant = "full" }: { variant?: "full" | "compact
           </h1>
           <div className="flex flex-col items-center gap-4">
             <ContactIcons className="flex-col" />
-            <span className="text-[9px] uppercase tracking-[0.25em] text-cream/50">PT · EN</span>
+            <span className="text-[9px] uppercase tracking-[0.25em] text-cream/50">v1.0</span>
           </div>
         </div>
 
@@ -49,7 +49,7 @@ export function ProfilePanel({ variant = "full" }: { variant?: "full" | "compact
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-[9px] uppercase tracking-[0.25em] text-cream/50">PT · EN</span>
+            <span className="text-[9px] uppercase tracking-[0.25em] text-cream/50">v1.0</span>
             <ContactIcons />
           </div>
         </div>
