@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, ArrowUp } from "lucide-react"
 import { caseSections, type CaseStudy } from "@/lib/portfolio-data"
 import { CaseIndex } from "@/components/case-index"
 import { CaseHero } from "@/components/case-hero"
@@ -59,6 +59,10 @@ export function CaseStudyView({ study, next }: { study: CaseStudy; next: CaseStu
       el.scrollIntoView({ behavior: "smooth", block: "start" })
       setActiveId(id)
     }
+  }
+
+  const handleScrollTop = () => {
+    scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" })
   }
 
   return (
@@ -265,6 +269,16 @@ export function CaseStudyView({ study, next }: { study: CaseStudy; next: CaseStu
                 <SectionHeading index={9} label="Aprendizados" />
                 <LearningsBlock proximoPasso={d.aprendizados.proximoPasso} principal={d.aprendizados.principal} />
               </section>
+
+              {/* Voltar ao topo */}
+              <button
+                type="button"
+                onClick={handleScrollTop}
+                className="flex items-center justify-center gap-2 self-center rounded-sm border border-border px-6 py-3 font-display text-xs font-bold uppercase tracking-[0.25em] text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <ArrowUp className="h-4 w-4" aria-hidden="true" />
+                Voltar ao topo
+              </button>
 
               {/* Next case */}
               <NextCaseLink next={next} />
