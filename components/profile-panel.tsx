@@ -100,7 +100,7 @@ export function ProfilePanel({ variant = "full" }: { variant?: "full" | "compact
 
       {/* Footer icons */}
       <div className="ml-10 flex items-center gap-5 border-t border-cream/15 px-5 py-4">
-        <span className="text-[10px] uppercase tracking-[0.25em] text-cream/50">PT · EN</span>
+        <span className="text-[10px] uppercase tracking-[0.25em] text-cream/50">Versão 0.1</span>
         <ContactIcons className="ml-auto" />
       </div>
     </aside>
