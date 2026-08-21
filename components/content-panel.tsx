@@ -16,7 +16,7 @@ export function ContentPanel() {
   const [active, setActive] = useState<Tab>("cases")
 
   return (
-    <section className="flex h-full flex-col bg-background">
+    <section className="flex flex-col bg-background md:h-full">
       {/* Top navigation */}
       <nav className="flex shrink-0 items-stretch border-b border-border">
         {tabs.map((tab) => {
@@ -40,7 +40,7 @@ export function ContentPanel() {
       </nav>
 
       {/* Scrollable content */}
-      <div className="min-h-0 flex-1 overflow-y-auto px-6 py-8 md:px-12 md:py-10">
+      <div className="px-6 py-8 md:min-h-0 md:flex-1 md:overflow-y-auto md:px-12 md:py-10">
         {active === "cases" ? (
           <div className="flex flex-col gap-6">
             {cases.map((study) => (

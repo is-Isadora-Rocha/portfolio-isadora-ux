@@ -14,7 +14,45 @@ function ContactIcons({ className = "" }: { className?: string }) {
   )
 }
 
-export function ProfilePanel({ variant = "full" }: { variant?: "full" | "compact" }) {
+export function ProfilePanel({ variant = "full" }: { variant?: "full" | "compact" | "mobile" }) {
+  if (variant === "mobile") {
+    return (
+      <div className="w-full">
+        {/* Barra com nome, gruda no topo enquanto rola */}
+        <div className="sticky top-0 z-30 flex items-center justify-between bg-espresso px-5 py-3 text-cream">
+          <h1 className="font-display text-lg font-extrabold uppercase tracking-[0.15em]">
+            Isadora Rocha
+          </h1>
+          <div className="flex items-center gap-4">
+            <span className="text-[9px] uppercase tracking-[0.25em] text-cream/50">v1.0</span>
+            <ContactIcons />
+          </div>
+        </div>
+
+        {/* Foto grande com bio sobreposta, igual à versão desktop */}
+        <div className="relative h-[60vh] w-full">
+          <Image
+            src="/profile.png"
+            alt="Retrato editorial de Isadora Rocha"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-top"
+          />
+          <div className="absolute inset-0 bg-espresso/10 mix-blend-multiply" />
+          <div className="absolute inset-x-0 bottom-0 bg-espresso/75 px-5 py-5 backdrop-blur-sm">
+            <p className="text-sm leading-relaxed text-cream/85">
+              Product Designer B2B baseado em{" "}
+              <span className="bg-cream/90 px-1 font-medium text-espresso">Fortaleza</span>. Uno background técnico e{" "}
+              <span className="bg-cream/90 px-1 font-medium text-espresso">pesquisa</span> para resolver problemas com{" "}
+              <span className="bg-cream/90 px-1 font-medium text-espresso">soluções simples</span> e alinhadas ao dia a dia de quem usa.
+            </p>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   if (variant === "compact") {
     return (
       <aside className="relative flex h-full w-full bg-espresso text-cream">

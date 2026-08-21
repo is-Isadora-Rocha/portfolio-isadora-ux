@@ -3,11 +3,16 @@ import { ContentPanel } from "@/components/content-panel"
 
 export default function Page() {
   return (
-    <main className="grid h-dvh w-full grid-rows-[38vh_1fr] overflow-hidden md:grid-cols-[25%_75%] md:grid-rows-1">
-      <div className="min-h-0">
-        <ProfilePanel />
+    <main className="w-full md:grid md:h-dvh md:grid-cols-[25%_75%] md:overflow-hidden">
+      <div className="w-full md:h-full md:min-h-0">
+        <div className="md:hidden">
+          <ProfilePanel variant="mobile" />
+        </div>
+        <div className="hidden h-full md:block">
+          <ProfilePanel variant="full" />
+        </div>
       </div>
-      <div className="min-h-0">
+      <div className="w-full md:h-full md:min-h-0">
         <ContentPanel />
       </div>
     </main>
