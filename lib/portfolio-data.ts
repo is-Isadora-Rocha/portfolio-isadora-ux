@@ -329,12 +329,12 @@ export const cases: CaseStudy[] = [
   },
   {
     id: "copiloto-ia",
-    category: "INTELIGÊNCIA ARTIFICIAL",
-    title: "Copiloto de IA para times de vendas",
+    category: "[em branco]",
+    title: "em branco (desenvolvendo)",
     bullets: [
-      "Design de interface conversacional e estados de confiança",
-      "Adoção de 71% entre os vendedores em 6 semanas",
-      "Economia média de 5h por semana por usuário",
+      "--",
+      "--",
+      "--",
     ],
     image: "/case-ai.png",
     imageAlt: "Mockup de dashboard web com interface de chat de IA",
