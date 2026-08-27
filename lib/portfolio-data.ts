@@ -80,117 +80,130 @@ export const cases: CaseStudy[] = [
   {
     id: "clari-cachos",
     category: "MOBILE / B2B",
-    title: "SISTEMA DE GESTÃO PARA RECEPCIONISTAS DE SALÃO: PREÇOS, ESTOQUE E FLUXO DE CAIXA",
+    title: "Organização de pedidos e agendamentos vindos do WhatsApp",
     bullets: [
-      "App mobile offline-first para consulta de preços e registro de vendas",
-      "Fechamento de caixa automático, substituindo a conferência manual",
-      "Processo em Double Diamond, com alternativas de solução documentadas",
+      "Dashboard para facilitar a organização de pedidos e agendamentos na recepção.",
+      "Dois fluxos mapeados: o atendimento da cliente pelo chat e a rotina da recepcionista no sistema.",
+      "Telas prototipadas com apoio de IA, seguindo o design system definido para o projeto.",
     ],
-    image: "/case-mobile.png",
-    imageAlt: "Mockup de app mobile do sistema Clari Cachos em tons neutros",
+    image: "/case-clari-cachos/mockups-recepcao.png",
+    imageAlt: "Seis telas do dashboard de recepção do Clari Cachos em mockups de celular",
     accent: "var(--espresso)",
     cardBg: "var(--card-sand)",
     detail: {
-      heroKicker: "Product Design B2B · Sistema para salão de cabelos cacheados",
-      heroHeadline: "Facilitando o atendimento de clientes mesmo sem conexão.",
+      heroKicker: "B2B · Design System · Google Stitch",
+      heroHeadline: "Organização de pedidos e agendamentos vindos do WhatsApp.",
       resumoProjeto: [
-        "App mobile B2B para consulta de preços, registro de vendas e fechamento de caixa diário",
-        "Arquitetura offline-first, eliminando a dependência de um único computador",
-        "Processo em Double Diamond, com alternativas de solução documentadas antes da escolha final",
-        "Uso de AI Agents no Figma para acelerar a prototipagem de interação",
+        "Sistema para organizar pedidos e agendamentos recebidos pelo WhatsApp",
+        "Fluxo de atendimento automatizado inspirado em experiências de marcas como a Pague Menos pelo WhatsApp",
+        "Foco na rotina da recepcionista e na organização dos atendimentos",
+        "Prototipação das telas com apoio do Google Stitch, seguindo o Design System definida para o projeto",
       ],
       destaques: [
-        { icon: "route", value: "3 núcleos funcionais: preço, venda e fechamento de caixa" },
-        { icon: "check-circle-2", value: "Confirmação de venda em duas camadas: salvo → sincronizado" },
-        { icon: "gauge", value: "Cache local para consulta de preço mesmo offline" },
-        { icon: "sparkles", value: "Prototipagem de interação acelerada com AI Agents no Figma" },
+        { icon: "route", value: "Dois fluxos mapeados: atendimento no chat e operação da recepção" },
+        { icon: "check-circle-2", value: "Fila única para organizar pedidos e agendamentos" },
+        { icon: "sparkles", value: "Telas prototipadas com apoio do Google Stitch" },
+        { icon: "flag", value: "Foco na rotina da recepcionista" },
       ],
       contexto: [
-        "A **Clari Cachos** é um salão de cabelos cacheados que operava sua rotina comercial e financeira de maneira manual e fragmentada, dependendo de **um único computador (com energia instável)** para consulta de preços e registro de vendas.",
+        "A **Clari Cachos** recebia pedidos de produtos e agendamentos pelo WhatsApp Business, com a recepcionista respondendo principalmente por meio de mensagens rápidas salvas no aplicativo.",
+        "**Não havia um fluxo organizado para diferenciar pedidos de agendamentos.** A recepcionista precisava conduzir cada conversa manualmente, mensagem por mensagem, dificultando a organização dos atendimentos."
       ],
       conflito: {
         sintomas: [
-          "Quedas de energia durante o funcionamento do salão, mesmo com gerador, faziam o computador demorar a reiniciar;",
-          "O atendimento era interrompido, aumentando o tempo de espera das clientes;",
-          "A instabilidade colocava em risco o registro das vendas.",
+          "Pedidos e agendamentos ficavam misturados no WhatsApp, sem uma forma clara de separar cada tipo de solicitação;",
+          "A recepcionista precisava acompanhar manualmente o que já estava pronto, o que aguardava confirmação e o que precisava ser reagendado;",
+          "Com muitas conversas ao mesmo tempo, mensagens importantes podiam se perder no meio do chat.",
         ],
         central:
-          "Um único computador sustentava duas tarefas essenciais do salão: consultar preços e registrar vendas. Quando ele parava, o atendimento também era comprometido.",
+          "A recepcionista precisava conciliar várias tarefas ao mesmo tempo: atender quem estava no salão, responder pedidos pelo WhatsApp, tirar dúvidas e ajudar as clientes a escolherem produtos.",
       },
       objetivo:
-        "Criar um app simples o suficiente para o dia a dia do salão, resistente à instabilidade de conexão ou hardware, priorizando a consulta de preços e o registro de vendas rápidos.",
+        "Criar uma interface que ajudasse a recepcionista a organizar pedidos e agendamentos recebidos pelo WhatsApp, permitindo acompanhar cada atendimento com clareza e agir rapidamente, mesmo enquanto atendia as clientes presencialmente.",
       opcoes: [
         {
-          title: "Reforçar o sistema existente",
+          title: "Manter o atendimento apenas pelo WhatsApp",
           status: "descartada",
-          description: "Trocar o computador e adicionar um backup manual formalizado em papel.",
-          note: "Descartada: resolveria o sintoma, mas o negócio continuaria refém de um único ponto de falha.",
+          description: "Continuar usando o WhatsApp como única ferramenta para atender clientes, receber pedidos e agendamentos.",
+          note: "Descartada porque não resolve a sobrecarga da recepcionista nem facilita o acompanhamento dos atendimentos.",
         },
         {
-          title: "App web responsivo dependente de conexão constante",
+          title: "Sistema de tickets separado do WhatsApp",
           status: "descartada",
-          description: "Mais simples de desenvolver, acessível de qualquer navegador.",
-          note: "Descartada: replicaria o mesmo problema central — queda de energia ou conexão parava o atendimento.",
+          description: "Organiza os atendimentos, mas exige que a recepcionista registre manualmente cada solicitação no sistema.",
+          note: "Descartada porque adicionaria uma tarefa à rotina da recepcionista, em vez de reduzir sua sobrecarga.",
         },
         {
-          title: "App mobile offline-first para as tarefas críticas",
+          title: "Fluxo estruturado no WhatsApp + dashboard da recepção",
           status: "escolhida",
           description:
-            "Consulta de preço e registro de venda funcionam offline, sincronizando com o fechamento de caixa quando a conexão retorna.",
-          note: "Escolhida por atacar a causa raiz — a dependência de conexão constante — e não apenas o sintoma.",
+            "Inspirado em concorrentes como a Pague Menos: um bot conduz a cliente entre \"fazer pedido\" e \"agendar horário\" (com cadastro na primeira vez) e alimenta diretamente a fila da recepção, com status e ações para cada atendimento.",
+          note: "Escolhida porque reduz o trabalho manual da recepcionista e facilita o acompanhamento dos atendimentos.",
         },
       ],
       solucao: {
         intro:
-          "Um app mobile com **três núcleos funcionais integrados**, desenhado para não competir com a agilidade do atendimento presencial.",
+          "Uma interface mobile-first para a recepcionista, pensada para **facilitar o acompanhamento dos atendimentos** durante a rotina do salão.",
         nucleos: [
-          "Consulta de preços — tabela de serviços e combos acessível em poucos toques, com preços disponíveis mesmo offline via cache local",
-          "Registro de venda — fluxo simplificado para lançar o serviço no momento em que ele acontece, com confirmação em duas camadas (salvo localmente → sincronizado)",
-          "Fechamento de caixa diário — consolidação automática das vendas do dia, substituindo a conferência manual por uma visão clara do faturamento",
+          "Fila de solicitações — cards de resumo (novos pedidos, agendamentos, aguardando ação) e uma lista vertical em que pedido e agendamento são visualmente distintos à primeira olhada, dentro do mesmo sistema visual",
+          "Detalhes do pedido — informações dos produtos, valores e tipo de entrega, com status claros para acompanhar cada etapa do pedido",
+          "Detalhes do agendamento — informações da cliente, serviço, data e horário, com confirmação simples e destaque para o desconto de aniversário",
         ],
       },
       processo: {
         metodologia:
-          "Double Diamond como estrutura geral: divergência para entender o problema (imersão no contexto do salão) → convergência nas três frentes prioritárias → divergência em alternativas de fluxo → convergência na solução final prototipada em Figma, com uso de AI Agents para acelerar testes de comportamento de interação.",
+          "Double Diamond como estrutura do projeto, com dois fluxos principais mapeados: a jornada da cliente no WhatsApp e a operação da recepção no sistema. O primeiro mostra o caminho desde o início da conversa até o pedido ou agendamento; o segundo mostra como a recepcionista recebe, confere e acompanha cada solicitação. A identidade visual foi definida antes da prototipagem e aplicada aos prompts usados no Google Stitch, agilizando a criação e comparação das telas.",
         decisoes: [
           {
-            title: "Consulta de preço resiliente à instabilidade de conexão",
-            oQue: "Em caso de queda, a tela entra em estado offline com indicador visual discreto, mas os preços continuam acessíveis via cache local.",
-            porque: "Reduz a insegurança da equipe ao informar valores mesmo durante falhas.",
+            title: "Pedidos e agendamentos fáceis de identificar",
+            oQue: "Cada card carrega um ícone e um recorte de informação diferente (produtos e valor vs. serviço e horário).",
+            porque: "Permite que a recepcionista reconheça o tipo de solicitação sem precisar abrir o card.",
           },
           {
-            title: "Confirmação de venda em duas camadas",
-            oQue: "O botão muda de 'Salvando...' para 'Salvo', com ícone de check; um segundo indicador confirma a sincronização com o fechamento de caixa.",
-            porque: "Reduz a dúvida da equipe sobre perda de informação — problema recorrente no sistema anterior.",
+            title: "Progressão de status sempre visível na tela de detalhe",
+            oQue: "O pedido mostra Aguardando → Embalado → Enviado como uma linha do tempo, com o estágio atual destacado em rosa.",
+            porque: "Elimina qualquer dúvida sobre o que falta fazer, sem exigir que a recepcionista infira o status pelo contexto.",
           },
           {
-            title: "Preço total sempre visível durante a jornada de venda",
-            oQue: "O resumo do pagamento fica fixo na parte inferior da tela, seguindo o padrão familiar de 'ver sacola' de e-commerce — só aparece após o primeiro produto adicionado.",
-            porque: "Evita exibir 'R$ 0,00' sem contexto e mantém a equipe orientada durante o atendimento.",
+            title: "Desconto de aniversário destacado com card próprio",
+            oQue: "Quando a cliente é aniversariante do mês, um card rosa claro com ícone específico separa o desconto do restante do valor.",
+            porque: "Reforça o benefício em vez de escondê-lo dentro do resumo financeiro.",
+          },
+        ],
+        imagens: [
+          {
+            src: "/case-clari-cachos/diagrama-chat-wpp.png",
+            alt: "Diagrama do fluxo da cliente dentro da conversa de WhatsApp, do primeiro contato até pedido ou agendamento",
+            caption: "Fluxo da cliente no chat — do primeiro contato até \"fazer pedido\" ou \"agendar horário\"",
+          },
+          {
+            src: "/case-clari-cachos/diagrama-recepcionista.png",
+            alt: "Diagrama do fluxo da recepcionista no sistema, da fila de solicitações até a confirmação",
+            caption: "Fluxo da recepção no sistema — da fila de solicitações até a confirmação",
           },
         ],
       },
       riscos: [
-        { tipo: "Técnico", texto: "Dados desatualizados em cache: se um preço mudar enquanto o app está offline, a equipe pode informar um valor incorreto até a próxima sincronização." },
-        { tipo: "Técnico", texto: "Falha de sincronização silenciosa: uma venda registrada offline que não sincroniza corretamente pode gerar divergência no fechamento de caixa sem que ninguém perceba." },
-        { tipo: "Adoção", texto: "Curva de adoção da equipe: usuárias sem familiaridade com apps podem preferir voltar ao papel em momentos de pressão, especialmente nas primeiras semanas." },
+        { tipo: "Técnico", texto: "Classificação incorreta no fluxo automatizado: se o bot não separar bem pedido de agendamento na conversa, a fila da recepção recebe dados incompletos ou no lugar errado." },
+        { tipo: "Técnico", texto: "Notificação silenciosa: se o indicador de nova solicitação falhar, a recepcionista pode não perceber que algo novo chegou até checar o dashboard manualmente." },
+        { tipo: "Adoção", texto: "Resistência a mais uma ferramenta: parte da equipe pode preferir voltar ao WhatsApp puro em momentos de pressão, especialmente nas primeiras semanas de uso." },
       ],
       tradeoffs: [
-        "Optei por autenticação e configurações minimalistas, abrindo mão de personalização por perfil de usuário em troca de menor fricção no uso diário.",
-        "O funcionamento offline-first resolve o conflito central, mas aumenta a complexidade técnica e exige lógica extra de sincronização e resolução de conflitos de dados.",
-        "Foquei nas três frentes prioritárias (preço, venda, fechamento), deixando de fora — propositalmente — gestão de estoque e agenda de horários, para não diluir a solução do problema real.",
+        "Atendimento automatizado vs. atendimento humano imediato — o bot conduz a cliente no primeiro contato, agilizando a triagem, mas deixando o atendimento humano para depois.",
+        "Dashboard central vs. uso direto do WhatsApp — centralizar as solicitações facilita o acompanhamento, mas muda a forma como a recepcionista está acostumada a trabalhar.",
+        "Foco na operação da recepção vs. uma solução mais ampla — o projeto priorizou a rotina da recepcionista e a organização dos atendimentos, mantendo o restante da experiência como parte do fluxo do WhatsApp.",
       ],
       metricas: [
-        { value: "Redução", label: "no tempo de consulta de preço durante o atendimento", hipotetica: true },
-        { value: "Zero", label: "vendas registradas via papel ou anotação paralela", hipotetica: true },
-        { value: "Redução", label: "no tempo de fechamento de caixa diário", hipotetica: true },
-        { value: "Redução", label: "na divergência entre vendas registradas e caixa conferido", hipotetica: true },
+        { value: "↓", label: "tempo entre a chegada da solicitação no chat e a primeira ação da recepcionista", hipotetica: true },
+        { value: "100%", label: "solicitações classificadas corretamente como pedido ou agendamento pelo fluxo automatizado", hipotetica: true },
+        { value: "↓", label: "tamanho médio da fila de \"aguardando ação\" ao longo do dia", hipotetica: true },
+        { value: "~0%", label: "mensagens ou solicitações perdidas/esquecidas", hipotetica: true },
       ],
       aprendizados: {
         proximoPasso:
-          "Validar essas hipóteses com testes de usabilidade reais junto à equipe do salão, além de medir as métricas propostas após um período de uso prático: atualmente elas são projeções baseadas na vivência de campo, não dados coletados.",
+          "Testar o fluxo do chat com clientes reais e o dashboard com a equipe de recepção em paralelo, já que um depende diretamente da qualidade do outro.",
         principal:
-          "Em ferramentas operacionais para pequenos negócios, a resiliência a falhas (conexão, hardware) pode ser um requisito de design tão importante quanto a usabilidade da interface, portanto a melhor tela do mundo não ajuda se ela trava no momento exato em que a cliente está esperando um preço.",
+          "Quando o atendimento começa no WhatsApp, o trabalho de design não termina no sistema. O fluxo da cliente precisa ser bem estruturado para que as informações cheguem organizadas à recepcionista e ela consiga agir rapidamente.",
       },
     },
   },
@@ -327,119 +340,7 @@ export const cases: CaseStudy[] = [
       },
     },
   },
-  {
-    id: "copiloto-ia",
-    category: "[em branco]",
-    title: "em branco (desenvolvendo)",
-    bullets: [
-      "--",
-      "--",
-      "--",
-    ],
-    image: "/case-ai.png",
-    imageAlt: "Mockup de dashboard web com interface de chat de IA",
-    accent: "var(--espresso)",
-    cardBg: "var(--card-sand)",
-    detail: {
-      heroKicker: "Inteligência artificial · Copiloto de vendas",
-      heroHeadline: "Um copiloto que devolveu 5 horas por semana a cada vendedor.",
-      heroWidget: "chat",
-      resumoProjeto: [
-        "Interface conversacional para consultar o CRM em linguagem natural",
-        "Design de estados de confiança e tratamento da incerteza da IA",
-        "Sugestões de próximo passo dentro do fluxo do vendedor",
-        "Sistema de feedback para refinar as respostas ao longo do tempo",
-      ],
-      destaques: [
-        { icon: "clock", value: "5h economizadas por semana / usuário" },
-        { icon: "users", value: "71% de adoção em 6 semanas" },
-        { icon: "sparkles", value: "82% das respostas avaliadas como úteis" },
-        { icon: "target", value: "+19% em taxa de follow-up" },
-      ],
-      contexto: [
-        "A **Cadence** vende software B2B e sua força de vendas gastava horas garimpando informação espalhada entre CRM, e-mails e planilhas antes de cada contato.",
-        "A empresa queria usar IA para acelerar isso, mas o desafio de design não era o modelo — era **a confiança**: um vendedor não repassa ao cliente uma informação que ele não tem certeza se está correta.",
-      ],
-      conflito: {
-        sintomas: [
-          "Vendedores não confiavam em respostas sem saber a origem do dado",
-          "Respostas longas demais atrapalhavam durante uma ligação ao vivo",
-          "Sem feedback, a IA não melhorava e a adoção caía após a novidade inicial",
-        ],
-        central:
-          "Uma IA que responde tudo com a mesma certeza é inútil para vendas — o vendedor precisa saber quando pode confiar e de onde veio a informação.",
-      },
-      objetivo:
-        "Projetar uma experiência de copiloto que o vendedor use de fato no dia a dia, comunicando a confiança da IA e cabendo no ritmo de uma conversa de vendas.",
-      opcoes: [
-        {
-          title: "Copiloto contextual no CRM",
-          status: "escolhida",
-          description: "Um painel lateral que entende o registro aberto e responde sobre ele.",
-          note: "Escolhida por viver dentro do fluxo de trabalho, sem troca de contexto.",
-        },
-        {
-          title: "Chatbot em janela separada",
-          status: "descartada",
-          description: "Um chat autônomo, desacoplado do CRM.",
-          note: "Descartada: exigia copiar e colar contexto e quebrava o fluxo durante as ligações.",
-        },
-        {
-          title: "Follow-ups automáticos por e-mail",
-          status: "descartada",
-          description: "A IA redigiria e enviaria os follow-ups sozinha.",
-          note: "Descartada: risco alto de erro sem revisão humana e baixa sensação de controle.",
-        },
-      ],
-      solucao: {
-        intro:
-          "Um copiloto que vive ao lado do registro do CRM e sempre mostra **de onde veio cada resposta**, com sinais visuais de quão confiante ele está.",
-        nucleos: [
-          "Citação de fonte em toda resposta: qual campo, e-mail ou documento",
-          "Indicador de confiança — alta, média ou 'preciso confirmar'",
-          "Respostas curtas por padrão, com opção de expandir",
-          "Sugestões de próximo passo acionáveis com um toque",
-        ],
-      },
-      processo: {
-        metodologia:
-          "Co-design com 6 vendedores, testes de conceito com protótipos de fidelidade crescente e um piloto de 6 semanas com métricas de adoção e feedback qualitativo.",
-        decisoes: [
-          {
-            title: "Mostrar a fonte sempre",
-            oQue: "Toda resposta cita o dado de origem.",
-            porque: "Sem rastreabilidade, o vendedor simplesmente não usava a resposta.",
-          },
-          {
-            title: "Assumir a incerteza de forma explícita",
-            oQue: "Quando a confiança é baixa, a IA diz 'preciso confirmar' em vez de inventar.",
-            porque: "Uma resposta errada com tom seguro destrói a confiança de forma permanente.",
-          },
-        ],
-      },
-      riscos: [
-        { tipo: "Técnico", texto: "Alucinações do modelo poderiam gerar informação incorreta em contexto sensível de vendas." },
-        { tipo: "Adoção", texto: "Respostas lentas ou irrelevantes fariam o vendedor voltar ao método manual." },
-        { tipo: "Negócio", texto: "Erros repassados a clientes poderiam prejudicar negociações reais." },
-      ],
-      tradeoffs: [
-        "Escolhi respostas curtas com fonte em vez de respostas completas e ricas, abrindo mão de profundidade em troca de velocidade e confiança durante a ligação.",
-        "Priorizei a transparência da incerteza em vez de sempre dar uma resposta, abrindo mão da sensação de onipotência da IA em troca de credibilidade.",
-      ],
-      metricas: [
-        { value: "5h", label: "economizadas por semana / usuário" },
-        { value: "71%", label: "adoção em 6 semanas" },
-        { value: "82%", label: "respostas avaliadas como úteis" },
-        { value: "+19%", label: "taxa de follow-up", hipotetica: true },
-      ],
-      aprendizados: {
-        proximoPasso:
-          "Fechar o loop de feedback para que as avaliações dos vendedores refinem automaticamente o ranqueamento das fontes.",
-        principal:
-          "Em produtos de IA, o design de confiança importa mais que o design da resposta. Comunicar incerteza bem é o que faz a ferramenta ser usada.",
-      },
-    },
-  },
+  // adicionar novo case
 ]
 
 export function getCaseById(id: string): CaseStudy | undefined {
